@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: 'Poppins', sans-serif;
+        background-color: #0052cc;
+        color: white;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .spinner {
+        width: 50px;
+        height: 50px;
+        border: 5px solid rgba(255,255,255,0.3);
+        border-top-color: white;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin-bottom: 20px;
+      }
+
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+
+      .loading-text {
+        font-size: 18px;
+        opacity: 0.85;
+      }
+
+      .app-name {
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 30px;
+        letter-spacing: 1px;
+      }
+
+    </style>
+  </head>
+
+  <body>
+
+    <div class="app-name">📋 TaskFlow</div>
+    <div class="spinner"></div>
+    <p class="loading-text">Loading, please wait...</p>
+
+    <script>
+
+      function checkLoginStatus() {
+
+        const token = localStorage.getItem('authToken');
+
+        setTimeout(function() {
+
+          if (token) {
+            window.location.href = 'home.html';
+          } else {
+            window.location.href = 'login.html';
+          }
+
+        }, 1500);
+      }
+
+      checkLoginStatus();
+
+    </script>
+
+  </body>
+
+</html>

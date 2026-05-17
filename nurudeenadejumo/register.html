@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Create Account</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="global.css">
+    <link rel="stylesheet" href="auth.css">
+  </head>
+
+  <body>
+
+    <div class="auth-page">
+
+      <div class="auth-card">
+
+        <div class="auth-card-header">
+          <div class="auth-logo">📋</div>
+          <h1 class="auth-title">Create your account</h1>
+          <p class="auth-subtitle">Join TaskFlow and start managing your tasks</p>
+        </div>
+
+        <div class="auth-alert hidden" id="registerAlert"></div>
+
+        <div class="auth-form" id="registerForm">
+
+          <!-- FULL NAME -->
+          <div class="form-group">
+            <label for="registerName">Full name</label>
+            <input
+              type="text"
+              id="registerName"
+              class="form-control"
+              placeholder="John Doe"
+              autocomplete="name"
+              autofocus
+            >
+            <span class="form-error hidden" id="nameError"></span>
+          </div>
+
+          <!-- EMAIL -->
+          <div class="form-group">
+            <label for="registerEmail">Email address</label>
+            <input
+              type="email"
+              id="registerEmail"
+              class="form-control"
+              placeholder="you@example.com"
+              autocomplete="email"
+            >
+            <span class="form-error hidden" id="registerEmailError"></span>
+          </div>
+
+          <!-- PASSWORD -->
+          <div class="form-group">
+            <label for="registerPassword">Password</label>
+            <div class="auth-password-wrapper">
+              <input
+                type="password"
+                id="registerPassword"
+                class="form-control"
+                placeholder="Create a strong password"
+                autocomplete="new-password"
+              >
+              <button
+                type="button"
+                class="auth-password-toggle"
+                id="toggleRegisterPassword"
+                title="Show / Hide password"
+              >
+                👁️
+              </button>
+            </div>
+            <div class="auth-strength-bar">
+              <div class="auth-strength-fill" id="strengthFill"></div>
+            </div>
+            <span class="auth-strength-label" id="strengthLabel"></span>
+            <span class="form-error hidden" id="registerPasswordError"></span>
+          </div>
+
+          <!-- CONFIRM PASSWORD -->
+          <div class="form-group">
+            <label for="registerConfirm">Confirm password</label>
+            <div class="auth-password-wrapper">
+              <input
+                type="password"
+                id="registerConfirm"
+                class="form-control"
+                placeholder="Type your password again"
+                autocomplete="new-password"
+              >
+              <button
+                type="button"
+                class="auth-password-toggle"
+                id="toggleConfirmPassword"
+                title="Show / Hide password"
+              >
+                👁️
+              </button>
+            </div>
+            <span class="form-error hidden" id="confirmPasswordError"></span>
+          </div>
+
+          <!-- TERMS CHECKBOX -->
+          <div class="auth-terms">
+            <input type="checkbox" id="agreeTerms">
+            <label for="agreeTerms">
+              I agree to the
+              <a href="#" class="auth-link">Terms of Service</a>
+              and
+              <a href="#" class="auth-link">Privacy Policy</a>
+            </label>
+          </div>
+          <span class="form-error hidden" id="termsError"></span>
+
+          <!-- SUBMIT BUTTON -->
+          <button
+            type="button"
+            class="btn btn-primary btn-block"
+            id="registerBtn"
+          >
+            Create Account
+          </button>
+
+          <!-- DIVIDER -->
+          <div class="auth-divider">
+            <span>or</span>
+          </div>
+
+          <!-- LOGIN LINK -->
+          <p class="auth-switch">
+            Already have an account?
+            <a href="login.html" class="auth-link">Log in here</a>
+          </p>
+
+        </div>
+
+      </div>
+
+      <p class="auth-footer">
+        &copy; 2025 TaskFlow. All rights reserved.
+      </p>
+
+    </div>
+
+    <script src="api.js"></script>
+    <script src="router.js"></script>
+    <script src="auth.js"></script>
+
+  </body>
+
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="global.css">
+    <link rel="stylesheet" href="auth.css">
+  </head>
+
+  <body>
+
+    <div class="auth-page">
+
+      <div class="auth-card">
+
+        <div class="auth-card-header">
+          <div class="auth-logo">📋</div>
+          <h1 class="auth-title">Welcome back</h1>
+          <p class="auth-subtitle">Log in to your TaskFlow account</p>
+        </div>
+
+        <div class="auth-alert hidden" id="loginAlert"></div>
+
+        <div class="auth-form" id="loginForm">
+
+          <div class="form-group">
+            <label for="loginEmail">Email address</label>
+            <input
+              type="email"
+              id="loginEmail"
+              class="form-control"
+              placeholder="you@example.com"
+              autocomplete="email"
+            >
+            <span class="form-error hidden" id="emailError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <div class="auth-password-wrapper">
+              <input
+                type="password"
+                id="loginPassword"
+                class="form-control"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+              >
+              <button
+                type="button"
+                class="auth-password-toggle"
+                id="togglePassword"
+                title="Show / Hide password"
+              >
+                👁️
+              </button>
+            </div>
+            <span class="form-error hidden" id="passwordError"></span>
+          </div>
+
+          <div class="auth-forgot">
+            <a href="#" class="auth-link" id="forgotPasswordLink">
+              Forgot your password?
+            </a>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-block" id="loginBtn">
+            Log In
+          </button>
+
+          <div class="auth-divider">
+            <span>or</span>
+          </div>
+
+          <p class="auth-switch">
+            Don't have an account?
+            <a href="register.html" class="auth-link">Sign up for free</a>
+          </p>
+
+        </div>
+
+      </div>
+
+      <p class="auth-footer">
+        &copy; 2025 TaskFlow. All rights reserved.
+      </p>
+
+    </div>
+
+    <script src="api.js"></script>
+    <script src="router.js"></script>
+    <script src="auth.js"></script>
+
+  </body>
+
+</html>

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <!--
+    ============================================================
+    NAVBAR.HTML
+    This is the Navigation Bar HTML structure.
+    It is the bar that sits at the TOP of every page.
+
+    It contains:
+    - Left  : App logo and name
+    - Middle: Search bar
+    - Right : Create button, notification bell, user avatar
+
+    HOW TO USE THIS ON OTHER PAGES:
+    Copy everything inside <nav class="navbar">...</nav>
+    and paste it at the top of any page's <body> section.
+    Then link navbar.css and global.css in that page's <head>.
+    ============================================================
+  -->
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Navbar Preview</title>
+
+    <!-- Load Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Load our CSS files -->
+    <link rel="stylesheet" href="global.css">
+    <link rel="stylesheet" href="navbar.css">
+  </head>
+
+  <body>
+
+    <!--
+      ============================================================
+      THE NAVBAR
+      This entire <nav> block is what gets copied to every page.
+      ============================================================
+    -->
+    <nav class="navbar">
+
+      <!-- ===================== LEFT SIDE ===================== -->
+      <div class="navbar-left">
+
+        <!--
+          The app logo box.
+          onclick calls navigateTo('home') from router.js
+          to go back to the home page when clicked.
+        -->
+        <div class="navbar-logo" onclick="navigateTo('home')">
+          📋
+        </div>
+
+        <!--
+          The app name text next to the logo.
+          Also clickable to go home.
+        -->
+        <span class="navbar-brand" onclick="navigateTo('home')">
+          TaskFlow
+        </span>
+
+      </div>
+      <!-- END LEFT SIDE -->
+
+
+      <!-- ==================== MIDDLE SECTION ================= -->
+      <div class="navbar-center">
+
+        <!-- Search bar wrapper -->
+        <div class="navbar-search">
+
+          <!-- Search icon inside the input box -->
+          <span class="navbar-search-icon">🔍</span>
+
+          <!--
+            The actual search input.
+            type="text"         = normal text input
+            placeholder="..."   = hint text shown when empty
+            id="navbarSearch"   = unique ID so JS can find it
+          -->
+          <input
+            type="text"
+            id="navbarSearch"
+            placeholder="Search boards and cards..."
+          >
+
+        </div>
+
+      </div>
+      <!-- END MIDDLE SECTION -->
+
+
+      <!-- ===================== RIGHT SIDE ==================== -->
+      <div class="navbar-right">
+
+        <!--
+          Create Board Button.
+          onclick will open a modal to create a new board.
+          This is wired up by home.js (Group B).
+        -->
+        <button class="navbar-create-btn" id="createBoardBtn">
+          ＋ Create
+        </button>
+
+        <!--
+          Notification Bell Button.
+          The .navbar-badge inside is the red dot
+          that appears when there are unread notifications.
+          onclick sends user to the notifications page.
+        -->
+        <button
+          class="navbar-icon-btn"
+          id="notificationBtn"
+          onclick="navigateTo('notification')"
+          title="Notifications"
+        >
+          🔔
+          <!-- Red dot — shown/hidden by router.js showNotificationBadge() -->
+          <span class="navbar-badge" id="notificationBadge"></span>
+        </button>
+
+        <!--
+          User Avatar Circle.
+          Shows the user's initials or profile picture.
+          Clicking it opens the dropdown menu below.
+          initNavbar() in router.js fills in the initials.
+        -->
+        <div class="navbar-avatar" id="navbarAvatar">
+          <!--
+            Content filled in by router.js initNavbar():
+            Either initials text e.g. "JD"
+            or an <img> tag if user has a profile picture
+          -->
+        </div>
+
+        <!--
+          Dropdown Menu — appears when avatar is clicked.
+          Hidden by default using the .hidden class.
+          router.js initNavbar() handles the open/close logic.
+        -->
+        <div class="navbar-dropdown hidden" id="navbarDropdown">
+
+          <!-- Top section: user name and email -->
+          <div class="navbar-dropdown-header">
+            <div class="navbar-dropdown-name" id="dropdownUserName">
+              <!-- Filled in by router.js -->
+            </div>
+            <div class="navbar-dropdown-email" id="dropdownUserEmail">
+              <!-- Filled in by router.js -->
+            </div>
+          </div>
+
+          <!-- Profile link -->
+          <button
+            class="navbar-dropdown-item"
+            onclick="navigateTo('profile')"
+          >
+            <span class="navbar-dropdown-item-icon">👤</span>
+            My Profile
+          </button>
+
+          <!-- Notification link -->
+          <button
+            class="navbar-dropdown-item"
+            onclick="navigateTo('notification')"
+          >
+            <span class="navbar-dropdown-item-icon">🔔</span>
+            Notifications
+          </button>
+
+          <!-- Members link -->
+          <button
+            class="navbar-dropdown-item"
+            onclick="navigateTo('members')"
+          >
+            <span class="navbar-dropdown-item-icon">👥</span>
+            Members
+          </button>
+
+          <!-- Divider line -->
+          <div class="navbar-dropdown-divider"></div>
+
+          <!-- Settings link -->
+          <button
+            class="navbar-dropdown-item"
+            onclick="navigateTo('admin')"
+          >
+            <span class="navbar-dropdown-item-icon">⚙️</span>
+            Settings
+          </button>
+
+          <!-- Divider line -->
+          <div class="navbar-dropdown-divider"></div>
+
+          <!-- Logout button -->
+          <button class="navbar-dropdown-item logout navbar-logout-btn">
+            <span class="navbar-dropdown-item-icon">🚪</span>
+            Log Out
+          </button>
+
+        </div>
+        <!-- END DROPDOWN -->
+
+        <!--
+          Hamburger Button — only visible on mobile screens.
+          Clicking this opens the mobile slide-down menu below.
+          Controlled by router.js initNavbar().
+        -->
+        <button class="navbar-hamburger" id="hamburgerBtn">
+          <span></span> <!-- Line 1 of hamburger icon -->
+          <span></span> <!-- Line 2 of hamburger icon -->
+          <span></span> <!-- Line 3 of hamburger icon -->
+        </button>
+
+      </div>
+      <!-- END RIGHT SIDE -->
+
+    </nav>
+    <!-- END NAVBAR -->
+
+
+    <!--
+      ============================================================
+      NAVBAR SPACER
+      Because the navbar is fixed (floats at top),
+      it sits ON TOP of the page content.
+      This empty div pushes the page content DOWN
+      by exactly the height of the navbar (60px)
+      so nothing is hidden behind it.
+      ============================================================
+    -->
+    <div class="navbar-spacer"></div>
+
+
+    <!--
+      ============================================================
+      MOBILE MENU
+      This slides down from below the navbar on small screens
+      when the hamburger button is clicked.
+      Only visible on mobile — hidden on desktop via navbar.css.
+      ============================================================
+    -->
+    <div class="navbar-mobile-menu" id="mobileMenu">
+
+      <!-- Home link -->
+      <div class="navbar-mobile-item" onclick="navigateTo('home')">
+        🏠 &nbsp; Home
+      </div>
+
+      <!-- Search item — tapping opens search on mobile -->
+      <div class="navbar-mobile-item" id="mobileSearchBtn">
+        🔍 &nbsp; Search
+      </div>
+
+      <!-- Create board -->
+      <div class="navbar-mobile-item" id="mobileCreateBtn">
+        ＋ &nbsp; Create Board
+      </div>
+
+      <!-- Notifications -->
+      <div class="navbar-mobile-item" onclick="navigateTo('notification')">
+        🔔 &nbsp; Notifications
+      </div>
+
+      <!-- Members -->
+      <div class="navbar-mobile-item" onclick="navigateTo('members')">
+        👥 &nbsp; Members
+      </div>
+
+      <!-- Profile -->
+      <div class="navbar-mobile-item" onclick="navigateTo('profile')">
+        👤 &nbsp; My Profile
+      </div>
+
+      <!-- Settings -->
+      <div class="navbar-mobile-item" onclick="navigateTo('admin')">
+        ⚙️ &nbsp; Settings
+      </div>
+
+      <!-- Logout -->
+      <div class="navbar-mobile-item navbar-logout-btn">
+        🚪 &nbsp; Log Out
+      </div>
+
+    </div>
+    <!-- END MOBILE MENU -->
+
+
+    <!--
+      Load JavaScript files.
+      router.js must load first because initNavbar()
+      and navigateTo() are defined there.
+    -->
+    <script src="api.js"></script>
+    <script src="router.js"></script>
+
+    <script>
+      /*
+        Run routeGuard() to check if user is allowed here.
+        Run initNavbar() to fill in avatar, setup dropdown etc.
+        These are both defined in router.js above.
+      */
+      routeGuard();
+      initNavbar();
+    </script>
+
+  </body>
+
+</html>

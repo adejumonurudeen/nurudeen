@@ -1,0 +1,486 @@
+/*
+  ============================================================
+  NAVBAR.CSS
+  This file styles the Navigation Bar — the strip that sits
+  at the TOP of every page in the app.
+
+  The navbar contains:
+  - The app logo/name on the left
+  - Board links or search bar in the middle
+  - User avatar, notifications icon on the right
+
+  Every page in the app will link to this CSS file so the
+  navbar looks the same everywhere.
+  ============================================================
+*/
+
+
+/* ============================================================
+   1. MAIN NAVBAR CONTAINER
+   The outer bar that stretches across the full top of the page.
+   ============================================================ */
+
+.navbar {
+  /* Sit at the very top and stay there even when scrolling */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+
+  /* Height of the navbar */
+  height: 60px;
+
+  /* Dark navy background — like Trello's top bar */
+  background-color: #0052cc;
+
+  /* Lay items side by side in a row */
+  display: flex;
+  align-items: center;          /* Center items vertically */
+  justify-content: space-between; /* Push left, center, right apart */
+
+  /* Inner spacing — left and right breathing room */
+  padding: 0 20px;
+
+  /* Sit on top of all other page content */
+  z-index: 100;
+
+  /* Thin shadow below the navbar for depth */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/*
+  IMPORTANT: Because navbar is fixed, it overlaps page content.
+  Every page must add padding-top: 60px to its body or
+  main container so content starts BELOW the navbar.
+*/
+.navbar-spacer {
+  height: 60px; /* Same height as the navbar */
+  width: 100%;
+}
+
+
+/* ============================================================
+   2. LEFT SIDE — Logo / App Name
+   ============================================================ */
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;          /* Space between logo icon and app name text */
+  flex-shrink: 0;     /* Never shrink this section on small screens */
+}
+
+/* The app logo icon box */
+.navbar-logo {
+  width: 32px;
+  height: 32px;
+  background-color: white;
+  border-radius: 6px;           /* Slightly rounded square */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;              /* Size of the emoji icon inside */
+  font-weight: 700;
+  color: #0052cc;               /* Blue icon on white box */
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.navbar-logo:hover {
+  transform: scale(1.08);       /* Slightly grow on hover */
+}
+
+/* The app name text next to the logo */
+.navbar-brand {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: white;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.navbar-brand:hover {
+  opacity: 0.85;                /* Slightly fade on hover */
+}
+
+
+/* ============================================================
+   3. MIDDLE SECTION — Search Bar
+   ============================================================ */
+
+.navbar-center {
+  flex: 1;                      /* Take up all available middle space */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;              /* Space between left and right sections */
+  max-width: 480px;             /* Don't let search bar get too wide */
+  margin: 0 auto;               /* Center it horizontally */
+}
+
+/* The search bar wrapper */
+.navbar-search {
+  width: 100%;
+  position: relative;           /* So the icon can be positioned inside */
+}
+
+/* The search input box */
+.navbar-search input {
+  width: 100%;
+  height: 36px;
+  padding: 0 16px 0 38px;      /* Left padding makes room for the icon */
+  background-color: rgba(255, 255, 255, 0.2); /* Semi-transparent white */
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  border-radius: 6px;
+  color: white;
+  font-size: 0.9rem;
+  font-family: 'Poppins', sans-serif;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+/* Placeholder text inside the search box */
+.navbar-search input::placeholder {
+  color: rgba(255, 255, 255, 0.65); /* White but slightly transparent */
+}
+
+/* When the user clicks the search box */
+.navbar-search input:focus {
+  background-color: rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.15);
+}
+
+/* The search icon inside the input */
+.navbar-search-icon {
+  position: absolute;           /* Position it inside the input */
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);  /* Center it vertically */
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 15px;
+  pointer-events: none;         /* Click passes through to the input */
+}
+
+
+/* ============================================================
+   4. RIGHT SIDE — Buttons, Notifications, Avatar
+   ============================================================ */
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;                     /* Space between each item */
+  flex-shrink: 0;               /* Never shrink this section */
+}
+
+/* --- Create Board Button --- */
+.navbar-create-btn {
+  height: 34px;
+  padding: 0 14px;
+  background-color: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.navbar-create-btn:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+/* --- Icon Buttons (notification bell, etc.) --- */
+.navbar-icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;           /* Circular button */
+  background-color: transparent;
+  border: none;
+  color: white;
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;           /* Needed for the notification dot */
+}
+
+.navbar-icon-btn:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* The red dot on the notification bell */
+.navbar-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 8px;
+  height: 8px;
+  background-color: #ff5630;    /* Red dot */
+  border-radius: 50%;           /* Circle */
+  border: 1.5px solid #0052cc; /* Same as navbar bg — creates gap effect */
+}
+
+/* --- User Avatar Circle --- */
+.navbar-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;           /* Perfect circle */
+  background-color: #172b4d;    /* Dark navy */
+  color: white;
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  transition: all 0.2s ease;
+  text-transform: uppercase;    /* Makes initials uppercase e.g. "JD" */
+  flex-shrink: 0;
+}
+
+.navbar-avatar:hover {
+  border-color: white;
+  transform: scale(1.05);
+}
+
+/* Avatar with a profile image instead of initials */
+.navbar-avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;            /* Image fills circle without stretching */
+}
+
+
+/* ============================================================
+   5. DROPDOWN MENU
+   The menu that pops up when you click the avatar.
+   Contains: Profile, Settings, Logout links.
+   ============================================================ */
+
+/* The dropdown wrapper — positioned relative to avatar */
+.navbar-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);       /* 8px below the navbar bottom */
+  right: 12px;                  /* Align to the right edge */
+  width: 220px;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  border: 1px solid #dfe1e6;
+  z-index: 200;                 /* Above everything else */
+  overflow: hidden;
+  animation: dropdownIn 0.15s ease;
+}
+
+/* Slide-down animation when dropdown opens */
+@keyframes dropdownIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* User info section at the top of dropdown */
+.navbar-dropdown-header {
+  padding: 14px 16px;
+  border-bottom: 1px solid #dfe1e6;
+}
+
+/* User's name in dropdown */
+.navbar-dropdown-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #172b4d;
+}
+
+/* User's email in dropdown */
+.navbar-dropdown-email {
+  font-size: 0.78rem;
+  color: #5e6c84;
+  margin-top: 2px;
+  /* Cut off long emails with ... */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Each clickable link inside the dropdown */
+.navbar-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  font-size: 0.88rem;
+  color: #172b4d;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+  font-family: 'Poppins', sans-serif;
+}
+
+.navbar-dropdown-item:hover {
+  background-color: #f4f5f7;   /* Light grey highlight on hover */
+}
+
+/* The icon inside each dropdown item */
+.navbar-dropdown-item-icon {
+  font-size: 15px;
+  width: 20px;
+  text-align: center;
+  color: #5e6c84;
+}
+
+/* Divider line between dropdown sections */
+.navbar-dropdown-divider {
+  height: 1px;
+  background-color: #dfe1e6;
+  margin: 4px 0;
+}
+
+/* Logout item — red text */
+.navbar-dropdown-item.logout {
+  color: #ff5630;
+}
+
+.navbar-dropdown-item.logout .navbar-dropdown-item-icon {
+  color: #ff5630;
+}
+
+/* Hidden class — used by JS to show/hide dropdown */
+.navbar-dropdown.hidden {
+  display: none;
+}
+
+
+/* ============================================================
+   6. MOBILE HAMBURGER MENU
+   On small screens the navbar collapses into a hamburger icon.
+   ============================================================ */
+
+/* The hamburger button — hidden on desktop */
+.navbar-hamburger {
+  display: none;                /* Hidden by default (desktop) */
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 36px;
+  height: 36px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+
+.navbar-hamburger:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Each line of the hamburger icon */
+.navbar-hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background-color: white;
+  border-radius: 2px;
+  transition: all 0.25s ease;
+}
+
+/* Mobile slide-down menu when hamburger is clicked */
+.navbar-mobile-menu {
+  display: none;                /* Hidden by default */
+  position: fixed;
+  top: 60px;                   /* Start right below the navbar */
+  left: 0;
+  width: 100%;
+  background-color: #0043a8;   /* Slightly darker blue */
+  padding: 12px 0;
+  z-index: 99;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  animation: slideDown 0.2s ease;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Each link inside the mobile menu */
+.navbar-mobile-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 20px;
+  color: white;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.navbar-mobile-item:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Show mobile menu when it has .open class (added by JS) */
+.navbar-mobile-menu.open {
+  display: block;
+}
+
+
+/* ============================================================
+   7. RESPONSIVE — Mobile Adjustments
+   At 768px and below (phones), switch to hamburger layout.
+   ============================================================ */
+
+@media (max-width: 768px) {
+
+  /* Hide search bar and create button on mobile */
+  .navbar-center,
+  .navbar-create-btn {
+    display: none;
+  }
+
+  /* Show the hamburger button on mobile */
+  .navbar-hamburger {
+    display: flex;
+  }
+
+  /* Tighten up right side spacing */
+  .navbar-right {
+    gap: 4px;
+  }
+
+  /* Make navbar logo text shorter on very small screens */
+  .navbar-brand {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+
+  /* On very small phones, also hide notification button */
+  .navbar-icon-btn {
+    display: none;
+  }
+
+  /* Keep only avatar visible */
+  .navbar-avatar {
+    display: flex;
+  }
+}
